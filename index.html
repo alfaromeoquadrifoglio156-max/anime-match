@@ -282,7 +282,7 @@ function makeResults(){
  const chosen=list.slice(0,10);
  $("resultList").innerHTML=chosen.map((a,i)=>`<article class="result-card"><div class="rank">${String(i+1).padStart(2,"0")}</div><div><div class="anime-title">${esc(a.t)}</div><div class="anime-meta">${a.y}年 ・ 全${a.e}話 ・ ${esc(a.len)}</div><div class="why">${esc(a.desc)}</div><div>${a.g.slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div><div class="score">相性 ${a.pct}%</div></article>`).join("");
  const top=chosen.slice(0,5).map((a,i)=>`${i+1}. ${a.t}（${a.pct}%）`).join("\n");
- const share=`【オススメアニメリストメーカー 診断結果】\n私におすすめのアニメ TOP5\n${top}\nあなたに合うアニメも診断してみよう！\n${location.href}\n#オススメアニメリストメーカー #アニメ診断`;
+ const share=`【オススメアニメリストメーカー 診断結果】\n私におすすめのアニメ TOP5\n${top}\nあなたに合うアニメも診断してみよう！\nhttps://is.gd/osusumeanime\n#オススメアニメリストメーカー #アニメ診断`;
  $("shareText").textContent=share;$("resultCaption").textContent=`全${anime.length}作品の中から、回答との相性が高い作品を選びました。`;
  show("results");window.scrollTo({top:0,behavior:"smooth"});
 }
