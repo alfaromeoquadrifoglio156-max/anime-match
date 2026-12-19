@@ -65,17 +65,17 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
 <section class="share-workflow">
   <div class="share-workflow-head">
     <div class="eyebrow">SHARE YOUR ANIME LIST</div>
-    <h3>診断結果を告知ポストに引用共有！</h3>
-    <p>ボタン1回であなたの告知ポストを引用したXの投稿画面を開き、TOP5をコピーします。</p>
+    <h3>TOP5と告知ポストを一緒に共有！</h3>
+    <p>ボタン1回でTOP5と告知ポストのURLが入ったXの投稿画面を開きます。Xが告知ポストをカード表示に変換する方式です。</p>
   </div>
-  <button class="primary share-main-btn" id="shareBtn">🔁 告知ポストを引用してTOP5をシェア</button>
-  <p class="share-status" id="shareStatus" role="status" aria-live="polite">ボタンを押すと引用投稿画面が開きます。TOP5のコピーに成功したら、コメント欄で Ctrl＋V を押してください。</p>
+  <button class="primary share-main-btn" id="shareBtn">𝕏 TOP5＋告知ポストをカード付きで投稿</button>
+  <p class="share-status" id="shareStatus" role="status" aria-live="polite">TOP5と告知ポストURLが投稿本文に自動入力されます。告知ポストがカードとして表示されていることを確認して投稿してください。</p>
   <div class="result-actions share-sub-actions">
     <button class="secondary" id="copyBtn">TOP5をもう一度コピー</button>
     <button class="secondary" id="restartBtn">もう一度診断</button>
   </div>
-  <div class="share-preview"><strong>引用コメントに入れるTOP5</strong><div id="shareText"></div></div>
-  <p class="note">※無料のX共有リンクでは引用コメント欄への自動入力はできません。引用画面を開いたあと、コピー済みのTOP5を貼り付けて投稿してください。</p>
+  <div class="share-preview"><strong>Xに入力するTOP5と告知ポストURL</strong><div id="shareText"></div></div>
+  <p class="note">※通常のリポスト確認画面ではなく、TOP5と告知ポストURLを含む新規投稿画面を開きます。Xの表示形式を確認してから投稿してください。</p>
 </section>
 <p class="note">※Xの仕様上、引用ポストの選択と画像の添付・投稿はX上で行ってください。相性スコアは回答と作品タグの一致度による目安です。</p>
 </section>
@@ -296,7 +296,7 @@ function makeResults(){
  const chosen=list.slice(0,10);
  $("resultList").innerHTML=chosen.map((a,i)=>`<article class="result-card"><div class="rank">${String(i+1).padStart(2,"0")}</div><div><div class="anime-title">${esc(a.t)}</div><div class="anime-meta">${a.y}年 ・ 全${a.e}話 ・ ${esc(a.len)}</div><div class="why">${esc(a.desc)}</div><div>${a.g.slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div><div class="score">相性 ${a.pct}%</div></article>`).join("");
  const top=chosen.slice(0,5).map((a,i)=>`${i+1}. ${a.t}（${a.pct}%）`).join("\n");
- const share=`🎬【私のおすすめアニメ TOP5】\n${top}\n#オススメアニメリストメーカー`;
+ const share=`🎬【私のおすすめアニメ TOP5】\n${top}\n#オススメアニメリストメーカー #アニメ診断\nhttps://x.com/alfaromeo0156/status/2134183022597751008`;
  $("shareText").textContent=share;$("resultCaption").textContent=`全${anime.length}作品の中から、回答との相性が高い作品を選びました。`;
  show("results");window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -329,7 +329,7 @@ function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 $("startBtn").onclick=start;$("nextBtn").onclick=next;
 $("backBtn").onclick=()=>{if(state.step>0){state.step--;renderQ()}};
 $("restartBtn").onclick=()=>{show("home");window.scrollTo({top:0,behavior:"smooth"})};
-$("shareBtn").onclick=()=>{const copied=copyResultText($("shareText").textContent);const quoteUrl="https://twitter.com/intent/retweet?tweet_id=2134183022597751008";window.open(quoteUrl,"_blank");$("shareStatus").textContent=copied?"TOP5をコピーしました。引用コメント欄で Ctrl＋V を押してください。":"Xの引用画面を開きました。TOP5の自動コピーに失敗した場合は、下の「TOP5をもう一度コピー」を押してください。";};
+$("shareBtn").onclick=()=>{const intent=new URL("https://x.com/intent/tweet");intent.searchParams.set("text",$("shareText").textContent);window.location.href=intent.toString();};
 $("copyBtn").onclick=()=>{$("copyBtn").textContent=copyResultText($("shareText").textContent)?"コピーしました ✓":"コピーできませんでした";};
 </script>
 </body>
