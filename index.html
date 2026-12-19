@@ -70,10 +70,10 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
   <div class="share-workflow-head">
     <div class="eyebrow">SHARE YOUR ANIME LIST</div>
     <h3>診断結果をXで共有しよう！</h3>
-    <p>ボタンを押すと、元の告知ポストのリポストメニューへ直接移動します。診断結果の文章は自動でコピーされます。</p>
+    <p>ボタンを押すと、あなたの告知ポストをXで開きます。そこでリポストアイコンから「引用ポストとしてリポスト」を選んでください。</p>
   </div>
-  <button class="primary share-main-btn" id="shareBtn">𝕏 告知ポストを引用する</button>
-  <p class="share-status" id="shareStatus" role="status" aria-live="polite">Xのメニューで「引用ポスト」を選び、本文欄にコピー済みの診断結果を貼り付けてください。画像を付けたい場合は、下の「結果画像を保存」から保存して添付できます。</p>
+  <button class="primary share-main-btn" id="shareBtn">𝕏 告知ポストを開く</button>
+  <p class="share-status" id="shareStatus" role="status" aria-live="polite">Xで告知ポストを開いたら、投稿下のリポストアイコン →「引用ポストとしてリポスト」を選択。診断結果の文章は下のボタンでコピー、画像は必要な場合だけ保存して添付してください。</p>
   <div class="result-actions share-sub-actions">
     <button class="secondary" id="imageBtn">結果画像を保存（任意）</button>
     <button class="secondary" id="copyBtn">診断結果の文章をコピー</button>
@@ -320,7 +320,7 @@ $("imageBtn").onclick=()=>{
  c.fillStyle="#aeb5d2";c.font="24px sans-serif";c.fillText("あなたに合うアニメを診断しよう！",80,1410);c.fillStyle="#76d9e8";c.font="bold 24px sans-serif";c.fillText("オススメアニメリストメーカー",80,1450);
  const a=document.createElement("a");a.download="anime-match-result.png";a.href=canvas.toDataURL("image/png");a.click();
 };
-$("shareBtn").onclick=()=>{const copyText=$("shareText").textContent;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(copyText).catch(()=>{});}window.location.href="https://x.com/intent/retweet?tweet_id=2134183022597751008";};
+$("shareBtn").onclick=()=>{const postUrl="https://x.com/alfaromeo0156/status/2134183022597751008";const opened=window.open(postUrl,"_blank","noopener,noreferrer");if(!opened){window.location.href=postUrl;}};
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("shareText").textContent);$("copyBtn").textContent="コピーしました ✓"}catch(e){$("copyBtn").textContent="コピーできませんでした"}};
 </script>
 </body>
