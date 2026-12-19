@@ -30,11 +30,7 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
 .checkline{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:13px;margin:10px 0}.checkline input{margin-top:5px;accent-color:var(--pink)}
 .share-workflow{margin-top:26px;padding:22px;border:1px solid #465078;border-radius:20px;background:linear-gradient(145deg,#202744,#171c34)}
 .share-workflow-head h3{font-size:22px;margin:7px 0 4px}.share-workflow-head p{color:var(--muted);font-size:13px;margin:0 0 18px}
-.share-step{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
-.share-step-no{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:10px;background:#394266;color:var(--cyan);font-weight:900}
-.share-step strong{display:block;font-size:14px}.share-step small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .share-main-btn{width:100%;margin-top:15px;min-height:50px}
-.share-open-link{display:block;text-align:center;margin-top:10px;color:var(--cyan);font-size:13px;text-decoration:underline}
 .share-sub-actions{justify-content:flex-start;margin-top:12px}
 .share-status{font-size:13px;color:var(--cyan);background:#11182c;border-radius:10px;padding:10px 12px;margin:13px 0 0}
 .share-preview{margin-top:14px}.share-preview strong{display:block;margin-bottom:8px;color:#aeb5d2;font-size:12px}.share-preview #shareText{white-space:pre-wrap}
@@ -69,17 +65,19 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
 <section class="share-workflow">
   <div class="share-workflow-head">
     <div class="eyebrow">SHARE YOUR ANIME LIST</div>
-    <h3>診断結果をXで共有しよう！</h3>
-    <p>ボタンを押すと、あなたの告知ポストをXで開きます。そこでリポストアイコンから「引用ポストとしてリポスト」を選んでください。</p>
+    <h3>診断結果を引用リポストしよう！</h3>
+    <p>無料で使える共有機能です。画像は使わず、TOP5の診断結果を文章で共有します。</p>
   </div>
-  <button class="primary share-main-btn" id="shareBtn">𝕏 告知ポストを開く</button>
-  <p class="share-status" id="shareStatus" role="status" aria-live="polite">Xで告知ポストを開いたら、投稿下のリポストアイコン →「引用ポストとしてリポスト」を選択。診断結果の文章は下のボタンでコピー、画像は必要な場合だけ保存して添付してください。</p>
+  <div class="share-step"><span class="share-step-no">1</span><div><strong>診断結果をコピーして告知ポストを開く</strong><small>下のボタンで結果文をコピーし、あなたの告知ポストを開きます。</small></div></div>
+  <div class="share-step"><span class="share-step-no">2</span><div><strong>リポストアイコンから「引用ポスト」を選ぶ</strong><small>告知ポストの下にある、2本の矢印のアイコンを押します。</small></div></div>
+  <div class="share-step"><span class="share-step-no">3</span><div><strong>コピーした結果を貼り付けて投稿</strong><small>投稿欄に貼り付けて、内容を確認してから投稿してください。</small></div></div>
+  <button class="primary share-main-btn" id="shareBtn">𝕏 診断結果をコピーして告知ポストを開く</button>
+  <p class="share-status" id="shareStatus" role="status" aria-live="polite">ボタンを押すと診断結果をコピーし、告知ポストを別タブで開きます。</p>
   <div class="result-actions share-sub-actions">
-    <button class="secondary" id="imageBtn">結果画像を保存（任意）</button>
-    <button class="secondary" id="copyBtn">診断結果の文章をコピー</button>
+    <button class="secondary" id="copyBtn">診断結果をもう一度コピー</button>
     <button class="secondary" id="restartBtn">もう一度診断</button>
   </div>
-  <div class="share-preview"><strong>Xに入力される診断結果の文章</strong><div id="shareText"></div></div>
+  <div class="share-preview"><strong>引用投稿に貼り付ける文章</strong><div id="shareText"></div></div>
 </section>
 <p class="note">※Xの仕様上、引用ポストの選択と画像の添付・投稿はX上で行ってください。相性スコアは回答と作品タグの一致度による目安です。</p>
 </section>
@@ -300,7 +298,7 @@ function makeResults(){
  const chosen=list.slice(0,10);
  $("resultList").innerHTML=chosen.map((a,i)=>`<article class="result-card"><div class="rank">${String(i+1).padStart(2,"0")}</div><div><div class="anime-title">${esc(a.t)}</div><div class="anime-meta">${a.y}年 ・ 全${a.e}話 ・ ${esc(a.len)}</div><div class="why">${esc(a.desc)}</div><div>${a.g.slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div><div class="score">相性 ${a.pct}%</div></article>`).join("");
  const top=chosen.slice(0,5).map((a,i)=>`${i+1}. ${a.t}（${a.pct}%）`).join("\n");
- const share=`【オススメアニメリストメーカー 診断結果】\n私におすすめのアニメ TOP5\n${top}\n診断はこちら👇\nhttps://is.gd/osusumeanime\n#オススメアニメリストメーカー #アニメ診断`;
+ const share=`【私のおすすめアニメ TOP5】\n${top}\n#オススメアニメリストメーカー`;
  $("shareText").textContent=share;$("resultCaption").textContent=`全${anime.length}作品の中から、回答との相性が高い作品を選びました。`;
  show("results");window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -308,19 +306,7 @@ function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 $("startBtn").onclick=start;$("nextBtn").onclick=next;
 $("backBtn").onclick=()=>{if(state.step>0){state.step--;renderQ()}};
 $("restartBtn").onclick=()=>{show("home");window.scrollTo({top:0,behavior:"smooth"})};
-$("imageBtn").onclick=()=>{
- const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=1500;
- const c=canvas.getContext("2d");
- const grad=c.createLinearGradient(0,0,1200,1500);grad.addColorStop(0,"#25284d");grad.addColorStop(1,"#101225");c.fillStyle=grad;c.fillRect(0,0,1200,1500);
- c.fillStyle="#76d9e8";c.font="bold 34px sans-serif";c.fillText("オススメアニメリストメーカー",80,100);
- c.fillStyle="#ffffff";c.font="bold 58px sans-serif";c.fillText("あなたにおすすめのアニメ",80,190);
- c.fillStyle="#aeb5d2";c.font="28px sans-serif";c.fillText("診断結果 TOP 5",80,250);
- const top5=anime.map(a=>({...a,...scoreAnime(a)})).filter(a=>!state.seen.split(/[、,，\\n]/).map(x=>x.trim().toLowerCase()).filter(Boolean).some(s=>a.t.toLowerCase().includes(s)||s.includes(a.t.toLowerCase()))).sort((a,b)=>b.score-a.score||b.y-a.y).slice(0,5);
- top5.forEach((a,i)=>{const y=340+i*205;c.fillStyle="#202642";c.beginPath();c.roundRect(70,y,1060,165,22);c.fill();c.fillStyle=i===0?"#ffd77b":"#76d9e8";c.font="bold 42px sans-serif";c.fillText(String(i+1).padStart(2,"0"),105,y+62);c.fillStyle="#ffffff";c.font="bold 36px sans-serif";c.fillText(a.t,210,y+60);c.fillStyle="#aeb5d2";c.font="25px sans-serif";c.fillText(`${a.y}年 ・ 全${a.e}話`,210,y+105);c.fillStyle="#ff78b7";c.font="bold 26px sans-serif";c.fillText(`相性 ${a.pct}%`,900,y+90)});
- c.fillStyle="#aeb5d2";c.font="24px sans-serif";c.fillText("あなたに合うアニメを診断しよう！",80,1410);c.fillStyle="#76d9e8";c.font="bold 24px sans-serif";c.fillText("オススメアニメリストメーカー",80,1450);
- const a=document.createElement("a");a.download="anime-match-result.png";a.href=canvas.toDataURL("image/png");a.click();
-};
-$("shareBtn").onclick=()=>{const postUrl="https://x.com/alfaromeo0156/status/2134183022597751008";const opened=window.open(postUrl,"_blank","noopener,noreferrer");if(!opened){window.location.href=postUrl;}};
+$("shareBtn").onclick=()=>{const postUrl="https://x.com/alfaromeo0156/status/2134183022597751008";const opened=window.open(postUrl,"_blank");const copyText=$("shareText").textContent;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(copyText).then(()=>$("shareStatus").textContent="診断結果をコピーしました。開いた告知ポストのリポストアイコンから「引用ポスト」を選び、本文に貼り付けてください。").catch(()=>$("shareStatus").textContent="告知ポストを開きました。下の「診断結果をもう一度コピー」を押してから、引用ポストの本文に貼り付けてください。");}else{$("shareStatus").textContent="告知ポストを開きました。下の「診断結果をもう一度コピー」を押してから、引用ポストの本文に貼り付けてください。";}if(!opened){$("shareStatus").textContent="ポップアップがブロックされました。告知ポストを直接開き、必要なら下の文章をコピーしてください。";}};
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("shareText").textContent);$("copyBtn").textContent="コピーしました ✓"}catch(e){$("copyBtn").textContent="コピーできませんでした"}};
 </script>
 </body>
