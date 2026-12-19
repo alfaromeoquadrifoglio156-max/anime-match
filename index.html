@@ -28,6 +28,15 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 .footer{text-align:center;color:#7f88aa;font-size:11px;margin-top:28px}.footer a{color:#aeb5d2}
 input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px}
 .checkline{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:13px;margin:10px 0}.checkline input{margin-top:5px;accent-color:var(--pink)}
+.share-workflow{margin-top:26px;padding:22px;border:1px solid #465078;border-radius:20px;background:linear-gradient(145deg,#202744,#171c34)}
+.share-workflow-head h3{font-size:22px;margin:7px 0 4px}.share-workflow-head p{color:var(--muted);font-size:13px;margin:0 0 18px}
+.share-step{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.share-step-no{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:10px;background:#394266;color:var(--cyan);font-weight:900}
+.share-step strong{display:block;font-size:14px}.share-step small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.share-main-btn{width:100%;margin-top:15px;min-height:50px}
+.share-sub-actions{justify-content:flex-start;margin-top:12px}
+.share-status{font-size:13px;color:var(--cyan);background:#11182c;border-radius:10px;padding:10px 12px;margin:13px 0 0}
+.share-preview{margin-top:14px}.share-preview strong{display:block;margin-bottom:8px;color:#aeb5d2;font-size:12px}.share-preview #shareText{white-space:pre-wrap}
 @media(max-width:600px){.wrap{width:min(100% - 22px,920px);padding-top:14px}.hero{padding:27px 20px}.panel{padding:18px}.options{grid-template-columns:1fr}.choice{min-height:58px}.result-card{grid-template-columns:48px 1fr;gap:11px}.rank{width:44px;height:44px;border-radius:14px}.score{grid-column:2}.result-head h2{font-size:27px}}
 </style>
 </head>
@@ -56,14 +65,25 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
 <section id="results" class="panel hidden">
 <div class="result-head"><div class="eyebrow">YOUR RECOMMENDED ANIME LIST</div><h2>あなたのおすすめアニメリスト</h2><p id="resultCaption">回答をもとに選んだおすすめ作品です。</p></div>
 <div id="resultList"></div>
-<div class="share-preview" id="shareText"></div>
-<div class="result-actions">
-<button class="primary" id="shareBtn">𝕏 告知ポストを引用して共有</button>
-<button class="secondary" id="imageBtn">結果画像を保存（PNG）</button>
-<button class="secondary" id="copyBtn">結果テキストをコピー</button>
-<button class="secondary" id="restartBtn">もう一度診断</button>
-</div>
-<p class="note">共有ボタンを押すと元の告知ポストのリポスト画面が開き、診断結果画像を保存します。「引用」を選び、画像を添付してください。診断結果テキストはコピー済みなので投稿欄に貼り付けてください。</p><p class="note">※相性スコアは回答と作品タグの一致度をもとにした目安です。作品の評価や品質を示すものではありません。</p>
+<section class="share-workflow">
+  <div class="share-workflow-head">
+    <div class="eyebrow">SHARE YOUR ANIME LIST</div>
+    <h3>診断結果をXでシェアしよう！</h3>
+    <p>あなたの結果画像を、最初の告知ポストに引用して共有できます。</p>
+  </div>
+  <div class="share-step"><span class="share-step-no">1</span><div><strong>結果画像を保存</strong><small>ボタンを押すとTOP5の画像がPNGで保存されます。</small></div></div>
+  <div class="share-step"><span class="share-step-no">2</span><div><strong>告知ポストを開く</strong><small>投稿下のリポストアイコンから「引用ポスト」を選びます。</small></div></div>
+  <div class="share-step"><span class="share-step-no">3</span><div><strong>画像を添付して投稿</strong><small>保存した画像を添付。紹介文はコピーして貼り付けられます。</small></div></div>
+  <button class="primary share-main-btn" id="shareBtn">① 画像を保存して告知ポストを開く</button>
+  <div class="result-actions share-sub-actions">
+    <button class="secondary" id="imageBtn">結果画像をもう一度保存</button>
+    <button class="secondary" id="copyBtn">診断結果の文章をコピー</button>
+    <button class="secondary" id="restartBtn">もう一度診断</button>
+  </div>
+  <p class="share-status" id="shareStatus" role="status" aria-live="polite">共有ボタンを押すと、画像保存・文章コピー・告知ポストを開く操作をまとめて行います。</p>
+  <div class="share-preview"><strong>引用投稿に添える文章</strong><div id="shareText"></div></div>
+</section>
+<p class="note">※Xの仕様上、引用ポストの選択と画像の添付・投稿はX上で行ってください。相性スコアは回答と作品タグの一致度による目安です。</p>
 </section>
 </main>
 <div class="footer">オススメアニメリストメーカー · 個人情報の入力・会員登録は不要です。<br>作品情報は収録データです。配信状況は各サービスでご確認ください。</div>
@@ -302,7 +322,7 @@ $("imageBtn").onclick=()=>{
  c.fillStyle="#aeb5d2";c.font="24px sans-serif";c.fillText("あなたに合うアニメを診断しよう！",80,1410);c.fillStyle="#76d9e8";c.font="bold 24px sans-serif";c.fillText("オススメアニメリストメーカー",80,1450);
  const a=document.createElement("a");a.download="anime-match-result.png";a.href=canvas.toDataURL("image/png");a.click();
 };
-$("shareBtn").onclick=()=>{const url="https://twitter.com/intent/retweet?tweet_id=2134183022597751008";window.open(url,"_blank","noopener,noreferrer");$("imageBtn").click();if(navigator.clipboard?.writeText){navigator.clipboard.writeText($("shareText").textContent).catch(()=>{});}};
+$("shareBtn").onclick=()=>{const postUrl="https://x.com/alfaromeo0156/status/2134183022597751008";const opened=window.open(postUrl,"_blank","noopener,noreferrer");$("imageBtn").click();const copyText=$("shareText").textContent;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(copyText).then(()=>{$("shareStatus").textContent="診断結果画像を保存し、紹介文をコピーしました。開いた告知ポストのリポストアイコンから「引用ポスト」を選んでください。";}).catch(()=>{$("shareStatus").textContent="画像を保存しました。紹介文は下の欄からコピーできます。告知ポストのリポストアイコンから「引用ポスト」を選んでください。";});}else{$("shareStatus").textContent="画像を保存しました。紹介文をコピーし、告知ポストのリポストアイコンから「引用ポスト」を選んでください。";}if(!opened){$("shareStatus").textContent="ポップアップがブロックされました。下の「告知ポストを開く」リンクを使ってください。画像は保存されています。";}};
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("shareText").textContent);$("copyBtn").textContent="コピーしました ✓"}catch(e){$("copyBtn").textContent="コピーできませんでした"}};
 </script>
 </body>
