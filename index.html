@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#15172b">
-<meta name="description" content="いくつかの質問に答えるだけで、あなたに合ったアニメを見つける無料診断 ANIME MATCH。">
-<title>ANIME MATCH｜あなたにぴったりのアニメを見つけよう</title>
+<meta name="description" content="7つの質問に答えるだけで、あなた好みのおすすめアニメTOP10を作れる無料ツール。">
+<title>オススメアニメリストメーカー｜好みに合うアニメTOP10</title>
 <style>
 :root{--bg:#101225;--panel:#191d36;--panel2:#222846;--text:#f5f6ff;--muted:#aeb5d2;--line:#343b60;--pink:#ff78b7;--cyan:#76d9e8;--gold:#ffd77b;--radius:22px}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#30315b 0,transparent 42%),radial-gradient(ellipse at 100% 25%,#263d58 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
@@ -33,10 +33,10 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
 </head>
 <body>
 <div class="wrap">
-<header><div class="brand">✦ <span>ANIME</span> MATCH</div><div class="free">FREE ANIME FINDER · VER.2.0</div></header>
+<header><div class="brand">🎬 オススメアニメリストメーカー</div><div class="free">無料・全7問</div></header>
 <main>
 <section id="home" class="hero">
-<div class="eyebrow">FIND YOUR NEXT FAVORITE</div>
+<div class="eyebrow">YOUR PERSONAL ANIME LIST</div>
 <h1>次に観るアニメ、<br><em>見つけよう。</em></h1>
 <p>好きなジャンルや作品の雰囲気を選ぶだけ。あなたの好みに合いそうなアニメを、相性ランキングで紹介します。</p>
 <button class="primary" id="startBtn">無料で診断する　→</button>
@@ -54,7 +54,7 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
 </section>
 
 <section id="results" class="panel hidden">
-<div class="result-head"><div class="eyebrow">YOUR ANIME MATCH</div><h2>あなたにおすすめのアニメ</h2><p id="resultCaption">回答をもとに選んだおすすめ作品です。</p></div>
+<div class="result-head"><div class="eyebrow">YOUR RECOMMENDED ANIME LIST</div><h2>あなたのおすすめアニメリスト</h2><p id="resultCaption">回答をもとに選んだおすすめ作品です。</p></div>
 <div id="resultList"></div>
 <div class="share-preview" id="shareText"></div>
 <div class="result-actions">
@@ -66,7 +66,7 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
 <p class="note">※相性スコアは回答と作品タグの一致度をもとにした目安です。作品の評価や品質を示すものではありません。</p>
 </section>
 </main>
-<div class="footer">ANIME MATCH Ver.2.0 · 個人情報の入力・会員登録は不要です。<br>作品情報は収録データです。配信状況は各サービスでご確認ください。</div>
+<div class="footer">オススメアニメリストメーカー · 個人情報の入力・会員登録は不要です。<br>作品情報は収録データです。配信状況は各サービスでご確認ください。</div>
 </div>
 <script>
 const questions = [
@@ -282,7 +282,7 @@ function makeResults(){
  const chosen=list.slice(0,10);
  $("resultList").innerHTML=chosen.map((a,i)=>`<article class="result-card"><div class="rank">${String(i+1).padStart(2,"0")}</div><div><div class="anime-title">${esc(a.t)}</div><div class="anime-meta">${a.y}年 ・ 全${a.e}話 ・ ${esc(a.len)}</div><div class="why">${esc(a.desc)}</div><div>${a.g.slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div><div class="score">相性 ${a.pct}%</div></article>`).join("");
  const top=chosen.slice(0,5).map((a,i)=>`${i+1}. ${a.t}（${a.pct}%）`).join("\n");
- const share=`【ANIME MATCH 診断結果】\n私におすすめのアニメ TOP5\n${top}\nあなたに合うアニメも診断してみよう！\n${location.href}\n#ANIMEMATCH #アニメ好きと繋がりたい`;
+ const share=`【オススメアニメリストメーカー 診断結果】\n私におすすめのアニメ TOP5\n${top}\nあなたに合うアニメも診断してみよう！\n${location.href}\n#オススメアニメリストメーカー #アニメ診断`;
  $("shareText").textContent=share;$("resultCaption").textContent=`全${anime.length}作品の中から、回答との相性が高い作品を選びました。`;
  show("results");window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -294,12 +294,12 @@ $("imageBtn").onclick=()=>{
  const canvas=document.createElement("canvas");canvas.width=1200;canvas.height=1500;
  const c=canvas.getContext("2d");
  const grad=c.createLinearGradient(0,0,1200,1500);grad.addColorStop(0,"#25284d");grad.addColorStop(1,"#101225");c.fillStyle=grad;c.fillRect(0,0,1200,1500);
- c.fillStyle="#76d9e8";c.font="bold 34px sans-serif";c.fillText("ANIME MATCH",80,100);
+ c.fillStyle="#76d9e8";c.font="bold 34px sans-serif";c.fillText("オススメアニメリストメーカー",80,100);
  c.fillStyle="#ffffff";c.font="bold 58px sans-serif";c.fillText("あなたにおすすめのアニメ",80,190);
  c.fillStyle="#aeb5d2";c.font="28px sans-serif";c.fillText("診断結果 TOP 5",80,250);
  const top5=anime.map(a=>({...a,...scoreAnime(a)})).filter(a=>!state.seen.split(/[、,，\\n]/).map(x=>x.trim().toLowerCase()).filter(Boolean).some(s=>a.t.toLowerCase().includes(s)||s.includes(a.t.toLowerCase()))).sort((a,b)=>b.score-a.score||b.y-a.y).slice(0,5);
  top5.forEach((a,i)=>{const y=340+i*205;c.fillStyle="#202642";c.beginPath();c.roundRect(70,y,1060,165,22);c.fill();c.fillStyle=i===0?"#ffd77b":"#76d9e8";c.font="bold 42px sans-serif";c.fillText(String(i+1).padStart(2,"0"),105,y+62);c.fillStyle="#ffffff";c.font="bold 36px sans-serif";c.fillText(a.t,210,y+60);c.fillStyle="#aeb5d2";c.font="25px sans-serif";c.fillText(`${a.y}年 ・ 全${a.e}話`,210,y+105);c.fillStyle="#ff78b7";c.font="bold 26px sans-serif";c.fillText(`相性 ${a.pct}%`,900,y+90)});
- c.fillStyle="#aeb5d2";c.font="24px sans-serif";c.fillText("あなたに合うアニメを診断しよう！",80,1410);c.fillStyle="#76d9e8";c.font="bold 24px sans-serif";c.fillText(location.host?location.host:"ANIME MATCH",80,1450);
+ c.fillStyle="#aeb5d2";c.font="24px sans-serif";c.fillText("あなたに合うアニメを診断しよう！",80,1410);c.fillStyle="#76d9e8";c.font="bold 24px sans-serif";c.fillText("オススメアニメリストメーカー",80,1450);
  const a=document.createElement("a");a.download="anime-match-result.png";a.href=canvas.toDataURL("image/png");a.click();
 };
 $("shareBtn").onclick=()=>{const text=$("shareText").textContent;const url="https://twitter.com/intent/tweet?text="+encodeURIComponent(text);window.open(url,"_blank","noopener,noreferrer")};
