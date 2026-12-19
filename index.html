@@ -68,8 +68,8 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
     <h3>あなたのおすすめTOP5をシェア！</h3>
     <p>ボタンを1回押すと、診断結果とサイトURLが入力されたXの投稿画面が開きます。</p>
   </div>
-  <button class="primary share-main-btn" id="shareBtn">𝕏 TOP5を入力して投稿画面を開く</button>
-  <p class="share-status" id="shareStatus" role="status" aria-live="polite">文章は自動入力されます。Xで内容を確認し、「ポストする」を押してください。</p>
+  <button class="primary share-main-btn" id="shareBtn">𝕏 TOP5入りの投稿画面を開く</button>
+  <p class="share-status" id="shareStatus" role="status" aria-live="polite">診断結果TOP5・サイトURL・ハッシュタグが投稿欄に自動入力されます。内容を確認して「ポストする」を押してください。</p>
   <div class="result-actions share-sub-actions">
     <button class="secondary" id="copyBtn">診断結果をコピー</button>
     <button class="secondary" id="restartBtn">もう一度診断</button>
@@ -304,7 +304,7 @@ function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 $("startBtn").onclick=start;$("nextBtn").onclick=next;
 $("backBtn").onclick=()=>{if(state.step>0){state.step--;renderQ()}};
 $("restartBtn").onclick=()=>{show("home");window.scrollTo({top:0,behavior:"smooth"})};
-$("shareBtn").onclick=()=>{const intent=new URL("https://x.com/intent/post");intent.searchParams.set("text",$("shareText").textContent);window.location.href=intent.toString();};
+$("shareBtn").onclick=()=>{const intent=new URL("https://x.com/intent/tweet");intent.searchParams.set("text",$("shareText").textContent);window.location.href=intent.toString();};
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("shareText").textContent);$("copyBtn").textContent="コピーしました ✓"}catch(e){$("copyBtn").textContent="コピーできませんでした"}};
 </script>
 </body>
