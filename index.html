@@ -71,8 +71,8 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
   <div class="share-step"><span class="share-step-no">1</span><div><strong>診断結果をコピーして告知ポストを開く</strong><small>下のボタンで結果文をコピーし、あなたの告知ポストを開きます。</small></div></div>
   <div class="share-step"><span class="share-step-no">2</span><div><strong>リポストアイコンから「引用ポスト」を選ぶ</strong><small>告知ポストの下にある、2本の矢印のアイコンを押します。</small></div></div>
   <div class="share-step"><span class="share-step-no">3</span><div><strong>「コメントを追加」をクリックして Ctrl＋V</strong><small>コピー済みのTOP5が入ります。内容を確認して「ポストする」を押してください。</small></div></div>
-  <button class="primary share-main-btn" id="shareBtn">𝕏 診断結果をコピーして告知ポストを開く</button>
-  <p class="share-status" id="shareStatus" role="status" aria-live="polite">ボタンを押すとTOP5をコピーして告知ポストを別タブで開きます。Xの「コメントを追加」をクリックし、Ctrl＋Vで貼り付けてください。</p>
+  <button class="primary share-main-btn" id="shareBtn">𝕏 引用リポスト画面を開く</button>
+  <p class="share-status" id="shareStatus" role="status" aria-live="polite">ボタン1回で告知ポスト付きの引用リポスト画面が開きます。診断結果の文章もクリップボードにコピーされます。</p>
   <div class="result-actions share-sub-actions">
     <button class="secondary" id="copyBtn">診断結果をもう一度コピー</button>
     <button class="secondary" id="restartBtn">もう一度診断</button>
@@ -306,7 +306,8 @@ function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 $("startBtn").onclick=start;$("nextBtn").onclick=next;
 $("backBtn").onclick=()=>{if(state.step>0){state.step--;renderQ()}};
 $("restartBtn").onclick=()=>{show("home");window.scrollTo({top:0,behavior:"smooth"})};
-$("shareBtn").onclick=()=>{const postUrl="https://x.com/alfaromeo0156/status/2134183022597751008";const copyText=$("shareText").textContent;let copyPromise=null;try{if(navigator.clipboard?.writeText)copyPromise=navigator.clipboard.writeText(copyText);}catch(e){}const opened=window.open(postUrl,"_blank");if(copyPromise){copyPromise.then(()=>$("shareStatus").textContent="TOP5をコピーしました。Xの「コメントを追加」をクリックして Ctrl＋V で貼り付けてください。").catch(()=>$("shareStatus").textContent="コピーできませんでした。診断結果画面に戻り、下の「診断結果をもう一度コピー」を押してください。");}else{$("shareStatus").textContent="診断結果画面に戻り、下の「診断結果をもう一度コピー」を押してから、Xの「コメントを追加」に Ctrl＋V で貼り付けてください。";}if(!opened){$("shareStatus").textContent="新しいタブがブロックされました。告知ポストを直接開いてください。";}};$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("shareText").textContent);$("copyBtn").textContent="コピーしました ✓"}catch(e){$("copyBtn").textContent="コピーできませんでした"}};
+$("shareBtn").onclick=()=>{const copyText=$("shareText").textContent;try{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(copyText).catch(()=>{});}catch(e){}const quoteUrl="https://twitter.com/intent/retweet?tweet_id=2134183022597751008";window.open(quoteUrl,"_blank");$("shareStatus").textContent="告知ポスト付きの引用リポスト画面を開きました。診断結果を本文にも載せる場合は、コメント欄で Ctrl＋V を押してください。";};
+$("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("shareText").textContent);$("copyBtn").textContent="コピーしました ✓"}catch(e){$("copyBtn").textContent="コピーできませんでした"}};
 </script>
 </body>
 </html>
