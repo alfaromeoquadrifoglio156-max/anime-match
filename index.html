@@ -58,12 +58,12 @@ input[type=text]{width:100%;background:#11162a;color:var(--text);border:1px soli
 <div id="resultList"></div>
 <div class="share-preview" id="shareText"></div>
 <div class="result-actions">
-<button class="primary" id="shareBtn">𝕏 元ポストを引用して投稿</button>
+<button class="primary" id="shareBtn">𝕏 告知ポストを引用して投稿</button>
 <button class="secondary" id="imageBtn">結果画像を保存（PNG）</button>
 <button class="secondary" id="copyBtn">結果テキストをコピー</button>
 <button class="secondary" id="restartBtn">もう一度診断</button>
 </div>
-<p class="note">X投稿ボタンを押すと診断画像を保存し、元の告知ポストのリポスト画面を開きます。「引用」を選び、保存した画像を添付してください。診断結果テキストもコピーされます。</p><p class="note">※相性スコアは回答と作品タグの一致度をもとにした目安です。作品の評価や品質を示すものではありません。</p>
+<p class="note">共有ボタンを押すと、告知ポストを引用したX投稿画面が開き、診断結果画像が保存されます。保存した画像を投稿画面に添付して投稿してください。</p><p class="note">※相性スコアは回答と作品タグの一致度をもとにした目安です。作品の評価や品質を示すものではありません。</p>
 </section>
 </main>
 <div class="footer">オススメアニメリストメーカー · 個人情報の入力・会員登録は不要です。<br>作品情報は収録データです。配信状況は各サービスでご確認ください。</div>
@@ -282,7 +282,7 @@ function makeResults(){
  const chosen=list.slice(0,10);
  $("resultList").innerHTML=chosen.map((a,i)=>`<article class="result-card"><div class="rank">${String(i+1).padStart(2,"0")}</div><div><div class="anime-title">${esc(a.t)}</div><div class="anime-meta">${a.y}年 ・ 全${a.e}話 ・ ${esc(a.len)}</div><div class="why">${esc(a.desc)}</div><div>${a.g.slice(0,3).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div></div><div class="score">相性 ${a.pct}%</div></article>`).join("");
  const top=chosen.slice(0,5).map((a,i)=>`${i+1}. ${a.t}（${a.pct}%）`).join("\n");
- const share=`【オススメアニメリストメーカー 診断結果】\n私におすすめのアニメ TOP5\n${top}\nあなたに合うアニメも診断してみよう！\nhttps://is.gd/osusumeanime\n#オススメアニメリストメーカー #アニメ診断`;
+ const share=`【オススメアニメリストメーカー 診断結果】\n私におすすめのアニメ TOP5\n${top}\n#オススメアニメリストメーカー #アニメ診断`;
  $("shareText").textContent=share;$("resultCaption").textContent=`全${anime.length}作品の中から、回答との相性が高い作品を選びました。`;
  show("results");window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -302,7 +302,7 @@ $("imageBtn").onclick=()=>{
  c.fillStyle="#aeb5d2";c.font="24px sans-serif";c.fillText("あなたに合うアニメを診断しよう！",80,1410);c.fillStyle="#76d9e8";c.font="bold 24px sans-serif";c.fillText("オススメアニメリストメーカー",80,1450);
  const a=document.createElement("a");a.download="anime-match-result.png";a.href=canvas.toDataURL("image/png");a.click();
 };
-$("shareBtn").onclick=()=>{const url="https://twitter.com/intent/retweet?tweet_id=2134180562713911313";window.open(url,"_blank","noopener,noreferrer");$("imageBtn").click();if(navigator.clipboard?.writeText){navigator.clipboard.writeText($("shareText").textContent).catch(()=>{});}};
+$("shareBtn").onclick=()=>{const intent=new URL("https://x.com/intent/post");intent.searchParams.set("text",$("shareText").textContent);intent.searchParams.set("url","https://x.com/alfaromeo0156/status/2134180562713911313");window.open(intent.toString(),"_blank","noopener,noreferrer");$("imageBtn").click();};
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText($("shareText").textContent);$("copyBtn").textContent="コピーしました ✓"}catch(e){$("copyBtn").textContent="コピーできませんでした"}};
 </script>
 </body>
