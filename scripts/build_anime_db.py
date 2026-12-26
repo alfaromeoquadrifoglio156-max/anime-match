@@ -2,7 +2,7 @@ import json,re,time,urllib.request,urllib.error
 from pathlib import Path
 URL="https://graphql.anilist.co";TARGET=10000;PER_PAGE=50
 QUERY="""query ($page:Int!,$perPage:Int!,$format:MediaFormat!){Page(page:$page,perPage:$perPage){pageInfo{hasNextPage} media(type:ANIME,format:$format,isAdult:false,sort:POPULARITY_DESC){id title{native romaji english} seasonYear startDate{year} episodes popularity format genres description(asHtml:false) tags{ name rank isMediaSpoiler }}}}"""
-MAP={"Slice of Life":"日常・ほのぼの","Comedy":"コメディ・ギャグ","Romance":"恋愛","Action":"バトル・アクション","Adventure":"冒険","Fantasy":"ファンタジー","Science Fiction":"SF・ロボット","Mecha":"SF・ロボット","Sports":"スポーツ","Music":"音楽","Mystery":"ミステリー・サスペンス","Psychological":"ミステリー・サスペンス","Thriller":"ミステリー・サスペンス","Historical":"歴史・時代劇","School":"青春・学園","Drama":"青春・学園"}
+MAP={"Slice of Life":"日常・ほのぼの","Comedy":"コメディ・ギャグ","Romance":"恋愛","Action":"バトル・アクション","Adventure":"冒険","Fantasy":"ファンタジー","Sci-Fi":"SF・ロボット","Science Fiction":"SF・ロボット","Mecha":"SF・ロボット","Sports":"スポーツ","Music":"音楽","Mystery":"ミステリー・サスペンス","Psychological":"ミステリー・サスペンス","Thriller":"ミステリー・サスペンス","Historical":"歴史・時代劇","School":"青春・学園","Drama":"青春・学園","Supernatural":"ファンタジー"}
 def clean(s):return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",s or "")).strip()
 def fetch(page,fmt):
  body=json.dumps({"query":QUERY,"variables":{"page":page,"perPage":PER_PAGE,"format":fmt}}).encode()
