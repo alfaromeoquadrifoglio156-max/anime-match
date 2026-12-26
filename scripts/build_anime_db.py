@@ -20,7 +20,7 @@ def main():
   data=fetch(page)
   for m in data["media"]:
    if m["id"] in seen:continue
-   seen.add(m["id"]);titles=m.get("title") or {};title=clean(titles.get("native")) or clean(titles.get("english")) or clean(titles.get("romaji"))
+   seen.add(m["id"]);titles=m.get("title") or {};native=clean(titles.get("native"));english=clean(titles.get("english"));romaji=clean(titles.get("romaji"));title=native or english or romaji
    if not title:continue
    tags=[x["name"] for x in m.get("tags",[]) if x.get("rank",0)>=45 and not x.get("isMediaSpoiler")]
    genres=list(dict.fromkeys(MAP[x] for x in m.get("genres",[]) if x in MAP))
@@ -28,7 +28,7 @@ def main():
     if t in MAP and MAP[t] not in genres:genres.append(MAP[t])
    y=m.get("seasonYear") or (m.get("startDate") or {}).get("year") or 0;ep=m.get("episodes") or 0
    length="短め（1クール前後）" if ep<=13 else "2クール程度" if ep<=26 else "長編シリーズ"
-   rows.append({"id":m["id"],"title":title,"year":y,"episodes":ep,"popularity":m.get("popularity",0),"format":m.get("format"),"genres":m.get("genres") or [],"tags":[{"name":t} for t in tags],"description":clean(m.get("description"))[:350],"g":genres,"len":length})
+   rows.append({"id":m["id"],"title":title,"titleNative":native,"titleEnglish":english,"titleRomaji":romaji,"year":y,"episodes":ep,"popularity":m.get("popularity",0),"format":m.get("format"),"genres":m.get("genres") or [],"tags":[{"name":t} for t in tags],"description":clean(m.get("description"))[:350],"g":genres,"len":length})
    if len(rows)>=TARGET:break
   print(f"Page {page}: {len(rows)} / {TARGET}",flush=True)
   if len(rows)>=TARGET or not data["pageInfo"]["hasNextPage"]:break
