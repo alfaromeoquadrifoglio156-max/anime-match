@@ -3,7 +3,7 @@ from pathlib import Path
 URL="https://graphql.anilist.co";TARGET=10000;PER_PAGE=50
 QUERY="""query ($page:Int,$perPage:Int){Page(page:$page,perPage:$perPage){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,sort:POPULARITY_DESC){id title{native romaji english} seasonYear startDate{year} episodes popularity format genres description(asHtml:false) tags{ name rank isMediaSpoiler }}}}"""
 MAP={"Slice of Life":"日常・ほのぼの","Comedy":"コメディ・ギャグ","Romance":"恋愛","Action":"バトル・アクション","Adventure":"冒険","Fantasy":"ファンタジー","Science Fiction":"SF・ロボット","Mecha":"SF・ロボット","Sports":"スポーツ","Music":"音楽","Mystery":"ミステリー・サスペンス","Psychological":"ミステリー・サスペンス","Thriller":"ミステリー・サスペンス","Historical":"歴史・時代劇","School":"青春・学園","Drama":"青春・学園"}
-def clean(s):return re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",s or "")).strip()
+def clean(s):return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",s or "")).strip()
 def fetch(page):
  body=json.dumps({"query":QUERY,"variables":{"page":page,"perPage":PER_PAGE}}).encode()
  req=urllib.request.Request(URL,data=body,headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"AnimeMatch/1.0"})
@@ -33,6 +33,10 @@ def main():
   print(f"Page {page}: {len(rows)} / {TARGET}",flush=True)
   if len(rows)>=TARGET or not data["pageInfo"]["hasNextPage"]:break
   time.sleep(2)
- Path("anime-db.json").write_text(json.dumps(rows,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
- print("Wrote",len(rows),"anime")
+ if not rows: raise RuntimeError("AniList returned no anime; refusing to write an empty database")
+ if len({r["id"] for r in rows}) != len(rows): raise RuntimeError("Duplicate AniList IDs detected")
+ tmp=Path("anime-db.json.tmp")
+ tmp.write_text(json.dumps(rows,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+ tmp.replace("anime-db.json")
+ print(f"Wrote {len(rows)} unique anime (target: {TARGET})")
 if __name__=="__main__":main()
