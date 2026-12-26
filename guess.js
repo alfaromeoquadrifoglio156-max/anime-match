@@ -13,22 +13,22 @@ const questions=[
 ];
 let db=[],answers=[],step=0,ranked=[];
 const tagGroups={
-"人物描写":["Character Development","Ensemble Cast","Strong Female Lead","Strong Male Lead"],
-"物語重視":["Drama","Mystery","Survival","Tragedy"],
-"世界観":["Worldbuilding","Philosophy","Politics","Space"],
-"映像音楽":["Visual Arts","Music"],
-"ゆったり":["Iyashikei","Slow Life","Cute Girls Doing Cute Things"],
-"速い":["High Stakes Game","Survival","Battle Royale","Action"],
-"重厚":["Psychological","Drama","War","Politics"],
-"癒やし":["Iyashikei","Slice of Life","Family Life"],
-"笑い":["Comedy","Parody","Gag Humor"],
-"感動":["Tragedy","Coming of Age","Family Life"],
-"余韻":["Philosophy","Psychological","Mystery","Atmospheric"],
-"心理":["Psychological","Detective","Crime"],
-"明るい":["Comedy","Cute Girls Doing Cute Things"],
-"クール":["Kuudere","Stoic"],
-"穏やか":["Iyashikei","Family Life"],
-"成長":["Coming of Age","Character Development"],
+"人物描写":["Ensemble Cast","Coming of Age","Found Family","Family Life","Primarily Female Cast","Primarily Male Cast"],
+"物語重視":["Drama","Mystery","Survival","Tragedy","Crime","Detective","Politics","War"],
+"世界観":["Philosophy","Politics","Space","Worldbuilding","Urban Fantasy","Mythology","Gods","Aliens"],
+"映像音楽":["Music","Idol","CGI","Full CGI"],
+"ゆったり":["Iyashikei","Cute Girls Doing Cute Things","Family Life","Rural","Travel","Episodic"],
+"速い":["Survival","Battle Royale","High Stakes Game","Swordplay","Martial Arts","Super Power"],
+"重厚":["Psychological","Drama","War","Politics","Tragedy","Philosophy"],
+"癒やし":["Iyashikei","Slice of Life","Family Life","Rural","Food","Animals"],
+"笑い":["Comedy","Parody","Slapstick","Surreal Comedy"],
+"感動":["Tragedy","Coming of Age","Family Life","Found Family"],
+"余韻":["Philosophy","Psychological","Mystery","Surreal","Atmospheric"],
+"心理":["Psychological","Detective","Crime","Philosophy"],
+"明るい":["Comedy","Slapstick","Parody","Cute Girls Doing Cute Things"],
+"クール":["Kuudere","Stoic","Anti-Hero"],
+"穏やか":["Iyashikei","Family Life","Rural","Animals"],
+"成長":["Coming of Age","Ensemble Cast","Found Family"],
 "短め":["SHORT"],"標準長":["MEDIUM"],"長編":["LONG"]
 };
 function show(id){["home","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
@@ -37,7 +37,7 @@ function normalized(a){const tags=(a.tags||[]).map(x=>typeof x==="string"?x:x.na
 function features(a){const n=normalized(a);return [...n.g,...n.genres,...n.tags]}
 function score(item){const a=normalized(item),f=features(item),has=x=>f.includes(x),ans=answers;let points=0,max=0,hits=[];
 questions.forEach((q,i)=>{const chosen=q.a.find(x=>x[0]===ans[i]);if(!chosen)return;const keys=chosen[1];let weight=1;
-if(i===0){weight=1.5;const map={"身近な街や学校":["日常・ほのぼの","青春・学園","恋愛"],"自然豊かな田舎や旅先":["日常・ほのぼの","冒険","ファンタジー"],"宇宙・未来・科学技術":["SF・ロボット"],"異世界・神話・不思議な世界":["ファンタジー"]};if(map[ans[i]].some(x=>a.g.includes(x)))points+=2;}
+if(i===0)weight=1.5;
 if(i===4||i===7)weight=1.3;
 if(i===8){const ep=a.episodes;if(keys[0]==="短め"&&ep>0&&ep<=13)points+=1.2;else if(keys[0]==="標準長"&&ep>=14&&ep<=26)points+=1.2;else if(keys[0]==="長編"&&ep>26)points+=1.2;else if(keys[0]==="長さ不問")points+=.7;max+=1.2;return;}
 if(i===9){if(keys[0]==="新しめ"&&a.year>=2020)points+=1;else if(keys[0]==="2010年代"&&a.year>=2010&&a.year<2020)points+=1;else if(keys[0]==="旧作"&&a.year>0&&a.year<2010)points+=1;else if(keys[0]==="年代不問")points+=.5;max+=1;return;}
