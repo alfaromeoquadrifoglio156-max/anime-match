@@ -1,5 +1,10 @@
 name: Update anime database
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/build_anime_db.py"
+      - ".github/workflows/update-anime-db.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 2 * * 1"
