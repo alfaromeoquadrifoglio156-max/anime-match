@@ -1,7 +1,7 @@
 import json,re,time,urllib.request,urllib.error
 from pathlib import Path
 URL="https://graphql.anilist.co";TARGET=10000;PER_PAGE=50
-QUERY="""query ($page:Int,$perPage:Int){Page(page:$page,perPage:$perPage){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,sort:POPULARITY_DESC){id title{native romaji english} seasonYear startDate{year} episodes format genres description(asHtml:false) tags{ name rank isMediaSpoiler }}}}"""
+QUERY="""query ($page:Int,$perPage:Int){Page(page:$page,perPage:$perPage){pageInfo{hasNextPage} media(type:ANIME,isAdult:false,sort:POPULARITY_DESC){id title{native romaji english} seasonYear startDate{year} episodes popularity format genres description(asHtml:false) tags{ name rank isMediaSpoiler }}}}"""
 MAP={"Slice of Life":"日常・ほのぼの","Comedy":"コメディ・ギャグ","Romance":"恋愛","Action":"バトル・アクション","Adventure":"冒険","Fantasy":"ファンタジー","Science Fiction":"SF・ロボット","Mecha":"SF・ロボット","Sports":"スポーツ","Music":"音楽","Mystery":"ミステリー・サスペンス","Psychological":"ミステリー・サスペンス","Thriller":"ミステリー・サスペンス","Historical":"歴史・時代劇","School":"青春・学園","Drama":"青春・学園"}
 def clean(s):return re.sub(r"\\s+"," ",re.sub(r"<[^>]+>"," ",s or "")).strip()
 def fetch(page):
@@ -28,11 +28,11 @@ def main():
     if t in MAP and MAP[t] not in genres:genres.append(MAP[t])
    y=m.get("seasonYear") or (m.get("startDate") or {}).get("year") or 0;ep=m.get("episodes") or 0
    length="短め（1クール前後）" if ep<=13 else "2クール程度" if ep<=26 else "長編シリーズ"
-   rows.append({"id":m["id"],"title":title,"year":y,"episodes":ep,"format":m.get("format"),"genres":m.get("genres") or [],"tags":[{"name":t} for t in tags],"description":clean(m.get("description"))[:350],"g":genres,"len":length})
+   rows.append({"id":m["id"],"title":title,"year":y,"episodes":ep,"popularity":m.get("popularity",0),"format":m.get("format"),"genres":m.get("genres") or [],"tags":[{"name":t} for t in tags],"description":clean(m.get("description"))[:350],"g":genres,"len":length})
    if len(rows)>=TARGET:break
   print(f"Page {page}: {len(rows)} / {TARGET}",flush=True)
   if len(rows)>=TARGET or not data["pageInfo"]["hasNextPage"]:break
   time.sleep(2)
- Path("anime-db.json").write_text(json.dumps(rows,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
+ Path("anime-db.json").write_text(json.dumps(rows,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
  print("Wrote",len(rows),"anime")
 if __name__=="__main__":main()
